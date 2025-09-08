@@ -42,7 +42,9 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun DiceWithButtonAndImage(modifier: Modifier = Modifier) {
+// État qui contient la valeur actuelle du dé (entre 1 et 6)
     var result by remember { mutableIntStateOf((1..6).random()) }
+    // Sélection de l’image correspondant à la valeur du dé
     val imageResource = when (result) {
         1 -> R.drawable.dice_1
         2 -> R.drawable.dice_2
@@ -55,11 +57,12 @@ fun DiceWithButtonAndImage(modifier: Modifier = Modifier) {
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // Affichage de l’image du dé
         Image(
             painter = painterResource(imageResource),
             contentDescription = result.toString()
         )
-
+        // Ajout d’un espace entre l’image et le bouton
         Spacer(
             modifier = Modifier.height(16.dp)
         )
